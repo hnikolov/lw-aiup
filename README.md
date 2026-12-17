@@ -57,6 +57,10 @@ tests/
 
 Users can save all their data to a file and restore it later, on the same or another device.
 
+## Scope
+- Manual backup to a file; restore from a file.
+- Not here: automatic save of edits → F01
+
 ## Acceptance criteria
 - **F02.1** [auto] Backup downloads a JSON file named `<app>-backup-YYYY-MM-DD.json` containing all items.
 - **F02.2** [auto] Restore replaces all items with the file's items after the user confirms.
