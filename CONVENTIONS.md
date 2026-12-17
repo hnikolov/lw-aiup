@@ -1,0 +1,66 @@
+# lw-aiup conventions
+
+This project follows lightweight AIUP. These rules apply in every session, not only inside the lw-aiup skills.
+
+## Documents (source of truth for behaviour)
+
+- `docs/vision.md`: purpose, users, journeys, constraints, non-goals. Never build a non-goal.
+- `docs/domain.md`: glossary, storage keys with their JSON shapes, file formats, invariants. Use its terms and key
+  names exactly; never invent a storage key, property or format that is not there.
+- `docs/features.md`: catalogue of feature areas. `docs/features/Fxx-<name>.md`: current behaviour of one area as
+  acceptance criteria.
+- `docs/open_questions.md`: unanswered questions and assumptions waiting for confirmation.
+
+Documents describe the app **as it is now**. No history, no Q&A sections, no status lines; git keeps the history.
+
+## IDs and tags
+
+- Feature area: `F01`, `F02`, … Criterion: `F02.3`. IDs are never reused or renumbered; a removed criterion's ID
+  stays unused.
+- Every criterion has exactly one tag: `[auto]` automated test, `[agent]` AI checks in a real browser,
+  `[manual]` human only (with `Steps:` and `Expected:` lines).
+- `(planned)`: specified, not implemented. Remove it in the commit that implements the criterion.
+- `(inferred)`: proposed by the AI, not yet approved by the developer. Never implement an inferred item.
+- `[BUG?]`: behaviour found in existing code that looks unintended. Never write a test that locks it in.
+
+## Writing criteria
+
+- One observable behaviour per criterion, testable as pass/fail, in the words of `domain.md`.
+- State **what** the user or system achieves, not **how** (no CSS, element IDs, function names) unless the developer
+  explicitly requires that detail.
+- Cover failure cases: invalid input, empty state, storage full or corrupted, offline, repeated or concurrent action.
+- Concrete values, not "large", "quickly", "some".
+
+## Tests
+
+- Tooling: Python, pytest, Playwright for Python. Add no other test dependency without asking.
+- Every `[auto]` test carries its criterion ID: `F02.3` in the docstring or `f02_3` in the test name.
+  One test may cover several IDs; every `[auto]` criterion needs at least one test.
+- Test files live in `tests/`, grouped by feature area: `tests/test_f02_<name>.py`.
+- Never change an existing test just to make it pass. If the test is wrong, the spec is unclear: ask.
+
+## Changing behaviour
+
+- Behaviour change or new rule: update the feature file (and `domain.md` for data/format changes) in the **same
+  commit** as the code.
+- A storage shape or file format change needs a version bump of the key/format in `domain.md` and a migration of
+  existing data.
+- Bug where the criterion is right: fix the code and add or extend a test tagged with that criterion.
+  Bug where the criterion is missing or wrong: fix the spec first.
+- Trivial changes (styling, copy, refactoring without behaviour change) need no spec change.
+
+## Decision rights
+
+- **Decide alone:** code structure and naming (within `domain.md` terms), UI layout and labels, test data and test
+  structure.
+- **Ask first:** anything the spec does not cover or leaves ambiguous; limits, defaults and user-visible messages the
+  spec does not state; a change to `domain.md`; a new dependency; a deviation from `vision.md`.
+- **Never:** implement an `(inferred)` item or a non-goal; remove or weaken a criterion on your own; delete user data
+  without a migration path.
+
+## Done means
+
+1. Every changed or new `[auto]` criterion has a passing test.
+2. `(planned)` is removed from implemented criteria; `domain.md` matches the code.
+3. `[agent]` criteria of the area were checked in the browser, or the developer was told they still need checking.
+4. `[manual]` criteria touched by the change are listed for the developer.

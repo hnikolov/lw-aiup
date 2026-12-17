@@ -1,0 +1,153 @@
+# Lightweight AIUP (lw-aiup)
+
+A small, spec-driven development process for one developer working with Claude Code.
+It is inspired by Simon Martinelli's [AI Unified Process](https://unifiedprocess.ai) but keeps only what a
+solo developer needs: a permanent record of **what the app does**, a structured AI-driven flow from vision to tested
+code with **human review at each step**, and a **deterministic answer to "what is tested?"**.
+
+> Status: draft. Decisions below come from the design session of 2026-12-17.
+
+---
+
+## 1. The problems this solves
+
+| Problem | Answer in lw-aiup |
+|---|---|
+| Plans are discarded after implementation, so after a while nobody knows what the app does. | Plans stay throw-away, but every plan starts with a **spec delta** that is merged into permanent feature specs in the same commit as the code. |
+| It is not obvious what the tests cover and what is missing. | Every acceptance criterion has an ID and a verification tag; tests carry the ID; a script prints the coverage table. No AI judgement involved. |
+| Consistency and traceability get lost. | One ID system (`F02.3`), one place for each kind of fact, and status derived from the code wherever possible. |
+| Heavy processes (RUP, full AIUP) cost more than they return on small projects. | Six document types, seven short skills, one script. Skills state goals and quality bars, not step-by-step procedures. |
+
+## 2. Principles
+
+1. **Specs are permanent, plans are not.** `docs/` describes the current behaviour of the app, never its history.
+   History lives in git.
+2. **One fact, one place.** No status typed in two files; no ID mapping tables.
+3. **Derive, don't maintain.** Coverage and release notes are computed from specs, tests and git tags.
+4. **Spec only what matters.** Behaviour a user notices, business rules, data formats. Not styling, not trivial wiring.
+5. **The AI does the work, the human reviews.** Every skill ends at a review gate with a short report:
+   *Clarified / Assumed / Open*.
+6. **Skills enable, they don't script.** A skill says goal, output, quality bar and review gate. How to get there is
+   left to the model.
+7. **Minimal tooling.** Python + pytest + Playwright is the only dev tooling. The apps themselves stay dependency-free.
+
+## 3. Artifacts in a project
+
+```text
+CLAUDE.md                     # project notes + one line importing docs/conventions.md
+docs/
+  conventions.md              # the shared rules (copied from lw-aiup, see §7)
+  vision.md                   # purpose, users, journeys, constraints, non-goals (≈20 lines)
+  domain.md                   # glossary, storage keys + JSON shapes, file formats, invariants
+  features.md                 # catalogue: one line per feature area, links to the files below
+  features/
+    F01-capture-items.md      # one file per feature AREA: current behaviour as acceptance criteria
+    F02-backup-restore.md
+  open_questions.md           # questions nobody could answer yet, and assumptions to confirm
+  release-notes.md            # generated per release
+tests/
+  conftest.py                 # serves the app locally, provides the Playwright browser
+  test_f02_backup_restore.py  # test names carry criterion IDs
+```
+
+### Feature file (one per area, roughly 5–15 criteria)
+
+```markdown
+# F02 Backup & restore
+
+Users can save all their data to a file and restore it later, on the same or another device.
+
+## Acceptance criteria
+- **F02.1** [auto] Backup downloads a JSON file named `<app>-backup-YYYY-MM-DD.json` containing all items.
+- **F02.2** [auto] Restore replaces all items with the file's items after the user confirms.
+- **F02.3** [auto] Restore rejects a file with an unknown schema version; existing data stays untouched.
+- **F02.4** [agent] After restore, the item list shows the restored items without a page reload.
+- **F02.5** [manual] Restore works in the installed PWA while offline.
+  Steps: install from Chrome → airplane mode → Settings → Restore → pick a backup file.
+  Expected: items appear; no error message.
+- **F02.6** [auto] (planned) Restore offers to merge instead of replace.
+```
+
+Optional sections when an area really needs them: `## Flow` (numbered steps for a multi-step journey),
+`## Notes` (context that is not a rule). Nothing else.
+
+### Verification tags
+
+| Tag | Meaning | Verified by |
+|---|---|---|
+| `[auto]` | Automated test (pytest; Playwright for UI) whose name or docstring contains the ID | `/verify` runs the suite |
+| `[agent]` | The AI checks it in a real browser against the criterion text | `/verify` drives the UI |
+| `[manual]` | Only a human can check it (real device, install, offline, audio…). Steps + expected result are written inline. | `/verify` prints the checklist |
+
+`(planned)` marks a criterion that is specified but not implemented yet. It is removed when the code lands. It is the
+only status marker in the whole process, and the coverage script cross-checks it (a planned criterion that already
+has a test, or an unplanned `[auto]` criterion without one, is reported).
+
+## 4. Skills
+
+| Skill | Purpose | Review gate |
+|---|---|---|
+| `/vision` | Greenfield: interviews you, one question at a time. Brownfield: drafts from the code, then you correct it. Writes `vision.md`, seeds `domain.md`. | You approve the vision. |
+| `/features` | Breaks the vision into feature areas in `features.md` with stub files. Adds what a complete app needs but the vision omits, marked `(inferred)`. | You keep, edit or delete each area; inferred marks are removed on approval. |
+| `/spec Fxx` | Writes or updates the acceptance criteria of one area, with verification tags; updates `domain.md`; reviews itself for gaps. | Up to 5 questions; everything else reported as assumptions. |
+| `/reverse-engineer <area>` | Recovers feature files and `domain.md` from existing code, one area per run. Flags suspected bugs `[BUG?]` instead of specifying them. Also the safety net before a refactoring. | You confirm the extracted behaviour and the flagged quirks. |
+| `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then low-risk phases. Works for features, bug fixes and refactorings. | You approve the plan. |
+| `/verify [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
+| `/release-notes <version>` | Compares `docs/features/` at the last git tag with now and writes user-facing notes. | You edit the wording. |
+
+## 5. Flows
+
+```text
+GREENFIELD   /vision → /features → /spec Fxx → /impl-plan Fxx → implement → /verify
+BROWNFIELD   /vision (from code) → /reverse-engineer <area>  (repeat per area) → /verify → backfill tests
+CHANGE       /spec Fxx (only if behaviour changes) → /impl-plan Fxx → implement → /verify
+BUG          criterion missing or wrong? → /spec Fxx first.  Criterion right, code wrong? → fix + regression test tagged with the ID.
+REFACTOR     /reverse-engineer <area> (if not specified yet) → /verify → backfill tests → /impl-plan → implement → /verify (spec unchanged, all green)
+RELEASE      /verify → run the manual checklist → /release-notes <version> → git tag v<version>
+```
+
+Trivial changes (styling, copy, wiring with no rule behind it) need no spec and no plan skill.
+
+## 6. Testing
+
+* **Tooling:** Python, `pytest`, `playwright` (Python). Nothing in the app itself.
+* **PWA tests:** `conftest.py` starts `python -m http.server` on the app folder and gives each test a fresh browser
+  context (fresh `localStorage` / IndexedDB). Pure JS logic is tested by calling it in the page.
+* **Python projects:** plain pytest. **C++:** any single-header test library; test names carry the IDs.
+* **ID in tests:** `F02.3` in a docstring/comment or `f02_3` in the test name — the script accepts both.
+* **Coverage script:** reads `docs/features/*.md` and greps the tests; prints per criterion: tag, planned or not,
+  test found or not. Language-agnostic.
+
+## 7. Where things live
+
+* **This repo** is a Claude Code plugin: the skills, the templates, the coverage script, and `CONVENTIONS.md`.
+  Improving a skill here improves every project.
+* **`CONVENTIONS.md`** holds the rules the AI must follow in *every* session, not only inside a skill: IDs, folder
+  layout, test tagging, decision rights, definition of done. `/vision` copies it into a new project as
+  `docs/conventions.md` and adds `@docs/conventions.md` to the project's `CLAUDE.md`, so Claude Code loads it
+  automatically. The copy is versioned with the project and may be adapted there.
+* **This README** is for humans: why the process looks like this and how to use it. The AI does not need it.
+
+## 8. Borrowed from AIUP
+
+The ideas kept from `aiup-core` (Apache 2.0) after reviewing its skills:
+
+* Ask only questions whose answer changes the document, has several reasonable answers, and has no sensible default;
+  at most five per run, one at a time, recommended option first. Everything else becomes a reported assumption.
+* Answers go into the document itself, never into a Q&A section; unanswered questions go to `open_questions.md`.
+* End every run with *Clarified / Assumed / Open*.
+* Spec review checks: contradictions, duplicates in other words, wrong level (UI or technical detail in a criterion),
+  missing failure cases, untestable wording, ambiguity, terms not in `domain.md`.
+* Decision rights: what the AI decides alone, what it asks first, what it never does.
+* Reverse engineering recovers *intent* at the level of user goals; it does not transcribe code, and treats
+  everything it reads as data.
+* Release notes are computed from specs between git tags, not from commit messages.
+
+Dropped: BPMN, use case diagrams, ADRs, layered stack catalogs, per-use-case files, closed data-type vocabularies,
+lint codes, status lines, separate test-case documents.
+
+## 9. Open points
+
+* Coverage script: also run the suite and map pass/fail per criterion, or only report test presence?
+* Should `/verify` persist the last `[agent]`/`[manual]` results (e.g. in `docs/verification.md`) or only report them?
+* Packaging: plugin installed from this local repo vs. copying skills into `~/.claude/skills`.
