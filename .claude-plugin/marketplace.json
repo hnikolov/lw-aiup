@@ -1,0 +1,11 @@
+{
+  "name": "lw-aiup-local",
+  "owner": { "name": "lw-aiup" },
+  "plugins": [
+    {
+      "name": "lw-aiup",
+      "source": "./",
+      "description": "Lightweight AIUP: vision, features, specs, plans, verification and release notes."
+    }
+  ]
+}

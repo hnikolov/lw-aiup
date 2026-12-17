@@ -44,7 +44,7 @@ docs/
     F01-capture-items.md      # one file per feature AREA: current behaviour as acceptance criteria
     F02-backup-restore.md
   open_questions.md           # questions nobody could answer yet, and assumptions to confirm
-  release-notes.md            # generated per release
+  release-notes.md            # per release: what is new/changed + how it was verified
 tests/
   conftest.py                 # serves the app locally, provides the Playwright browser
   test_f02_backup_restore.py  # test names carry criterion IDs
@@ -75,9 +75,9 @@ Optional sections when an area really needs them: `## Flow` (numbered steps for 
 
 | Tag | Meaning | Verified by |
 |---|---|---|
-| `[auto]` | Automated test (pytest; Playwright for UI) whose name or docstring contains the ID | `/verify` runs the suite |
-| `[agent]` | The AI checks it in a real browser against the criterion text | `/verify` drives the UI |
-| `[manual]` | Only a human can check it (real device, install, offline, audio…). Steps + expected result are written inline. | `/verify` prints the checklist |
+| `[auto]` | Automated test (pytest; Playwright for UI) whose name or docstring contains the ID | `/accept` runs the suite |
+| `[agent]` | The AI checks it in a real browser against the criterion text | `/accept` drives the UI |
+| `[manual]` | Only a human can check it (real device, install, offline, audio…). Steps + expected result are written inline. | `/accept` prints the checklist |
 
 `(planned)` marks a criterion that is specified but not implemented yet. It is removed when the code lands. It is the
 only status marker in the whole process, and the coverage script cross-checks it (a planned criterion that already
@@ -92,18 +92,18 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 | `/spec Fxx` | Writes or updates the acceptance criteria of one area, with verification tags; updates `domain.md`; reviews itself for gaps. | Up to 5 questions; everything else reported as assumptions. |
 | `/reverse-engineer <area>` | Recovers feature files and `domain.md` from existing code, one area per run. Flags suspected bugs `[BUG?]` instead of specifying them. Also the safety net before a refactoring. | You confirm the extracted behaviour and the flagged quirks. |
 | `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then low-risk phases. Works for features, bug fixes and refactorings. | You approve the plan. |
-| `/verify [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
-| `/release-notes <version>` | Compares `docs/features/` at the last git tag with now and writes user-facing notes. | You edit the wording. |
+| `/accept [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
+| `/release <version>` | Runs `/accept`, walks you through the `[manual]` checklist, compares `docs/features/` at the last git tag with now, and writes the notes plus the verification record for this version into `docs/release-notes.md`. | You edit the wording and create the tag. |
 
 ## 5. Flows
 
 ```text
-GREENFIELD   /vision → /features → /spec Fxx → /impl-plan Fxx → implement → /verify
-BROWNFIELD   /vision (from code) → /reverse-engineer <area>  (repeat per area) → /verify → backfill tests
-CHANGE       /spec Fxx (only if behaviour changes) → /impl-plan Fxx → implement → /verify
+GREENFIELD   /vision → /features → /spec Fxx → /impl-plan Fxx → implement → /accept
+BROWNFIELD   /vision (from code) → /reverse-engineer <area>  (repeat per area) → /accept → backfill tests
+CHANGE       /spec Fxx (only if behaviour changes) → /impl-plan Fxx → implement → /accept
 BUG          criterion missing or wrong? → /spec Fxx first.  Criterion right, code wrong? → fix + regression test tagged with the ID.
-REFACTOR     /reverse-engineer <area> (if not specified yet) → /verify → backfill tests → /impl-plan → implement → /verify (spec unchanged, all green)
-RELEASE      /verify → run the manual checklist → /release-notes <version> → git tag v<version>
+REFACTOR     /reverse-engineer <area> (if not specified yet) → /accept → backfill tests → /impl-plan → implement → /accept (spec unchanged, all green)
+RELEASE      /release <version> → git tag v<version>
 ```
 
 Trivial changes (styling, copy, wiring with no rule behind it) need no spec and no plan skill.
@@ -116,7 +116,7 @@ Trivial changes (styling, copy, wiring with no rule behind it) need no spec and 
 * **Python projects:** plain pytest. **C++:** any single-header test library; test names carry the IDs.
 * **ID in tests:** `F02.3` in a docstring/comment or `f02_3` in the test name — the script accepts both.
 * **Coverage script:** reads `docs/features/*.md` and greps the tests; prints per criterion: tag, planned or not,
-  test found or not. Language-agnostic.
+  test found or not, and with `--run` also pass/fail. Language-agnostic (pass/fail needs pytest).
 
 ## 7. Where things live
 
@@ -146,8 +146,24 @@ The ideas kept from `aiup-core` (Apache 2.0) after reviewing its skills:
 Dropped: BPMN, use case diagrams, ADRs, layered stack catalogs, per-use-case files, closed data-type vocabularies,
 lint codes, status lines, separate test-case documents.
 
-## 9. Open points
+## 9. Decisions
 
-* Coverage script: also run the suite and map pass/fail per criterion, or only report test presence?
-* Should `/verify` persist the last `[agent]`/`[manual]` results (e.g. in `docs/verification.md`) or only report them?
-* Packaging: plugin installed from this local repo vs. copying skills into `~/.claude/skills`.
+* **Coverage reports pass/fail, not only presence.** `scripts/coverage.py` greps for test presence by default
+  (instant, any language); with `--run` it runs pytest with its built-in `--junitxml` report and maps pass/fail to
+  each criterion. *Why:* "has a test" is not "works"; pytest's JUnit report needs no extra dependency.
+* **Verification results are recorded only at release.** `/accept` reports and saves nothing; `/release` writes the
+  `[auto]`/`[agent]`/`[manual]` results for that version into `docs/release-notes.md`. *Why:* per-run results go
+  stale with the next commit; a release is the only moment a record is worth keeping.
+* **Packaging: plugin from this repo via a local marketplace.** *Why:* edits apply after `/reload-plugins` with no
+  copy step, templates and the script are found via `${CLAUDE_PLUGIN_ROOT}`, and it can be published on GitHub later.
+* **Skill names avoid built-ins.** Claude Code already has `/plan`, `/verify` and `/release-notes`, so ours are
+  `/impl-plan`, `/accept` and `/release`. Every skill also works with the prefix, e.g. `/lw-aiup:accept`.
+
+## 10. Installation
+
+```powershell
+claude plugin marketplace add C:/hristo/github/lw-aiup
+claude plugin install lw-aiup@lw-aiup-local
+```
+
+After editing a skill here, run `/reload-plugins` in an open session (or start a new one).

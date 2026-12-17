@@ -1,0 +1,6 @@
+{
+  "name": "lw-aiup",
+  "displayName": "Lightweight AIUP",
+  "description": "Lightweight spec-driven process for solo development with Claude Code: vision, feature specs with ID'd acceptance criteria, structured plans, and deterministic test coverage.",
+  "version": "0.1.0"
+}
