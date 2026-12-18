@@ -97,7 +97,7 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 | `/reverse-engineer <area>` | Recovers feature files and `domain.md` from existing code, one area per run. Flags suspected bugs `[BUG?]` instead of specifying them. Also the safety net before a refactoring. | You confirm the extracted behaviour and the flagged quirks. |
 | `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then low-risk phases. Works for features, bug fixes and refactorings. | You approve the plan. |
 | `/accept [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
-| `/release <version>` | Runs `/accept`, walks you through the `[manual]` checklist, compares `docs/features/` at the last git tag with now, and writes the notes plus the verification record for this version into `docs/release-notes.md`. | You edit the wording and create the tag. |
+| `/release <version>` | Verifies all areas (tests, `[agent]` checks, and the `[manual]` checklist with you), compares `docs/features/` at the last git tag with now, and writes user-facing notes (New / Changed / Fixed / Removed / Known issues) plus the verification record into `docs/release-notes.md`. Runs only when you call it. | You approve the notes; it then offers to commit and tag (never pushes). |
 
 ## 5. Flows
 
@@ -107,7 +107,7 @@ BROWNFIELD   /vision (from code) → /reverse-engineer <area>  (repeat per area)
 CHANGE       /spec Fxx (only if behaviour changes) → /impl-plan Fxx → implement → /accept
 BUG          criterion missing or wrong? → /spec Fxx first.  Criterion right, code wrong? → fix + regression test tagged with the ID.
 REFACTOR     /reverse-engineer <area> (if not specified yet) → /accept → backfill tests → /impl-plan → implement → /accept (spec unchanged, all green)
-RELEASE      /release <version> → git tag v<version>
+RELEASE      /release <version>  (verifies, writes the notes, offers commit + tag)
 ```
 
 Trivial changes (styling, copy, wiring with no rule behind it) need no spec and no plan skill.
