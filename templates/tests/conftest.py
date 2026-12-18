@@ -5,12 +5,12 @@ page.goto("/"). pytest-playwright gives every test a fresh browser context: empt
 service worker registrations.
 
 Setup (once per machine):
-    pip install -r tests/requirements-dev.txt
-    playwright install chromium
+    python -m pip install -r tests/requirements-dev.txt
+    python -m playwright install chromium
 
 Run:
-    pytest                      # headless
-    pytest --headed --slowmo 300  # watch it
+    python -m pytest                          # headless
+    python -m pytest --headed --slowmo 300    # watch it
 
 Every test carries its criterion ID, in the name or the docstring:
 

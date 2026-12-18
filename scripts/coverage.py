@@ -232,8 +232,8 @@ def main():
         for w in warnings:
             print(f"  - {w}")
     if any("could not run" in p for p in problems):
-        problems.append("tests could not run: check the setup (pip install -r tests/requirements-dev.txt; "
-                        "playwright install chromium) and run pytest directly to see the error")
+        problems.append("tests could not run: check the setup (python -m pip install -r tests/requirements-dev.txt; "
+                        "python -m playwright install chromium) and run python -m pytest to see the error")
     if problems:
         print("\nProblems:")
         for p in problems:
