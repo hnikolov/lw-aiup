@@ -42,11 +42,21 @@ def parse_features(docs):
         problems.append(f"no feature files found in {docs / 'features'}")
     for path in files:
         file_area = re.match(r"F(\d+)", path.name)
+        # Collect each criterion with its indented continuation lines (but not its Steps:/Expected: lines).
+        blocks = []
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             m = CRITERION.match(line)
-            if not m:
-                continue
-            cid_raw, text = m.groups()
+            if m:
+                blocks.append([lineno, *m.groups()])
+            elif blocks and line[:1] in (" ", "\t") and line.strip() and blocks[-1] is not None:
+                if line.strip().startswith(("Steps:", "Expected:")):
+                    blocks.append(None)  # end of the criterion sentence; ignore the manual steps
+                else:
+                    blocks[-1][2] += " " + line.strip()
+            elif blocks and blocks[-1] is not None:
+                blocks.append(None)
+        for block in filter(None, blocks):
+            lineno, cid_raw, text = block
             area, num = cid_raw[1:].split(".")
             cid = norm(area, num)
             where = f"{path.name}:{lineno}"
