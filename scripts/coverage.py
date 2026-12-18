@@ -161,6 +161,8 @@ def status_of(cid, c, refs, funcs, results):
     if c["planned"]:
         return ("planned, but test exists" if has_test else "planned"), False
     if not has_test:
+        if c["bug"]:
+            return "no test (suspected bug)", False  # [BUG?] behaviour must not be locked in by a test
         return "MISSING TEST", True
     if results is None:
         return "test found", False
@@ -203,7 +205,7 @@ def main():
         if wanted and c["area"] not in wanted:
             continue
         status, bad = status_of(cid, c, refs, funcs, results)
-        if c["bug"]:
+        if c["bug"] and "suspected bug" not in status:
             status += " [BUG?]"
         if bad and c["tag"] != "?":
             problems.append(f"{cid} {status.lower()}: {c['where']}")

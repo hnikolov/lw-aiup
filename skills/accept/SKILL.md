@@ -43,6 +43,11 @@ For every problem it reports, find the cause before you report it:
 - **Unknown criterion in a test:** a renamed or removed ID; the test needs its new ID or should go.
 - **Malformed line, duplicate ID, `(planned)` with a test:** spec housekeeping.
 
+Then check that **passing tests really test their criterion**: a test passes just as well when it asserts nothing,
+or something else. For each `[auto]` criterion in scope, read its test(s) and confirm they set up the situation the
+criterion describes and assert its observable result, including the failure case it names. Report a test that is
+empty, asserts too little, or tests something else as **WEAK TEST**, with what is missing.
+
 ## 3. Agent checks
 
 For each `[agent]` criterion in scope (not `(planned)`, not `(inferred)`):
@@ -64,7 +69,8 @@ work through. Do not claim any of them as checked.
 
 1. The coverage table (as the script printed it, trimmed to the areas in scope if long).
 2. **Problems,** each with its cause and a proposed fix: "F02.3 FAIL: restore accepts version 3 files; the code
-   checks `>` instead of `!=`. Fix the code." or "F01.4 MISSING TEST: write `test_f01_4_...`."
+   checks `>` instead of `!=`. Fix the code." or "F01.4 MISSING TEST: write `test_f01_4_...`." or "F01.8 WEAK
+   TEST: `test_f01_8_edit` asserts nothing; it must change a note and check the list shows the new text."
 3. **Agent checks:** result and evidence per criterion.
 4. **Manual checklist.**
 5. **Verdict:** in one line, whether the areas in scope meet their criteria.
