@@ -58,8 +58,12 @@ Follow `docs/conventions.md` and the shape of `${CLAUDE_PLUGIN_ROOT}/templates/f
   - `[manual]` only when neither a test nor the AI can do it: real device, PWA install, OS dialogs, real offline,
     sound. Always add `Steps:` and `Expected:`.
 - **Mark `(planned)`** every criterion the code does not satisfy yet: new ones and changed ones.
-- **IDs:** next free number in the area; never renumber; a removed criterion's ID stays unused. List removed and
-  changed IDs in the report, because their tests must change too.
+- **IDs:** next free number in the area; never renumber; a removed criterion's ID stays unused. Keep criteria in ID
+  order (a new one goes at the end, even if it belongs next to an older one). List removed and changed IDs in the
+  report, because their tests must change too.
+- **Other areas:** when a criterion here interacts with one in another area (e.g. restore vs. unreadable storage),
+  reference its ID in the text. If the other criterion itself must change, do not edit it silently: report it and
+  suggest `/spec` for that area.
 - Add `## Flow` only for a journey of several steps where order matters; add `## Notes` only for context a reader
   would otherwise miss. Update `## Scope` if the area's borders moved.
 - **`docs/domain.md`:** add every new term, storage key, property, file format or invariant the criteria rely on,
@@ -86,7 +90,8 @@ Show the criteria (for a change, only the changed and new ones, plus removed IDs
 
 - **Clarified:** answers the developer gave, one line each with the criterion ID.
 - **Assumed:** defaults you chose, with criterion ID, so they can be corrected.
-- **Open:** what is still unresolved (also in `docs/open_questions.md`).
+- **Open:** what is still unresolved (also in `docs/open_questions.md`), and ideas that would add scope (a hand-off
+  to `/features`, not added here).
 - **Domain changes:** what changed in `domain.md`.
 
 Ask for approval or corrections. Once approved, suggest `/impl-plan Fxx`.
