@@ -29,6 +29,9 @@ open questions that touch the area.
 - **Refactoring:** the spec does not change. The affected behaviour must be specified and covered by passing
   tests *before* the code changes; if it is not, the plan starts with `/reverse-engineer` and test backfill.
 - `(inferred)` criteria, `[BUG?]` behaviour and non-goals are never implemented.
+- **Related criteria:** if the change makes another `(planned)` criterion or a `[BUG?]` more dangerous (e.g. a new
+  import path makes an existing injection bug exploitable), ask the developer whether to include it in this plan,
+  with your recommendation, before writing the plan.
 
 ## 2. Understand the current state
 
@@ -71,7 +74,9 @@ Present the plan for approval (in plan mode: exit plan mode with it). Answer que
 
 ## 5. After approval
 
-Implement phase by phase. After each phase run the tests; do not start the next phase with failing tests. Update
+Implement phase by phase. Where practical, write a criterion's test first and see it fail against the old code:
+a test that never failed may not test anything. After each phase run the tests; do not start the next phase with
+failing tests. Update
 the feature file and `domain.md` in the same phase as the code they describe. Never change an existing test only to
 make it pass; if it seems wrong, stop and ask. When all phases are done, remove `(planned)` from the delivered
 criteria and suggest `/accept Fxx`.

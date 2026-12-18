@@ -37,7 +37,10 @@ Documents describe the app **as it is now**. No history, no Q&A sections, no sta
 - Every `[auto]` test carries its criterion ID: `F02.3` in the docstring or `f02_3` in the test name.
   One test may cover several IDs; every `[auto]` criterion needs at least one test.
 - Test files live in `tests/`, grouped by feature area: `tests/test_f02_<name>.py`.
-- Never change an existing test just to make it pass. If the test is wrong, the spec is unclear: ask.
+- Never change an existing test (one that existed before the current task) just to make it pass. If it seems
+  wrong, the spec is unclear: ask. A test written in the current task may be corrected, but say so in the report.
+- Tests wait for observable signals (a message, an element, a state), never for fixed delays. If the app gives no
+  signal to wait for, that is usually a missing piece of user feedback too.
 
 ## Changing behaviour
 
