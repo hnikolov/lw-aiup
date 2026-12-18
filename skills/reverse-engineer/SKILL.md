@@ -84,8 +84,11 @@ Show the area's criteria and end with:
 - **Corrections:** existing criteria you changed because the code disagrees.
 - **Suspected bugs:** the `[BUG?]` items, one line each.
 - **Domain changes:** what was added to `domain.md`.
-- **Existing tests:** which tests already verify which criteria. Offer to add the criterion IDs to them (a
-  docstring line; no behaviour change), so the coverage script counts them.
+- **Existing tests:** which tests already verify which criteria, and where a test covers its criterion only
+  partly. Offer to add the criterion IDs to them (a docstring line; no behaviour change), so the coverage script
+  counts them; `/accept` will later flag the partial ones as weak.
+- **Scope not built:** scope lines of the area that the code does not implement at all. They are not criteria of
+  today's app; suggest `/spec Fxx` to specify them as `(planned)`.
 - **Clarified / Assumed / Open.**
 
 Once approved, suggest `/accept Fxx` to see which criteria still lack tests, and the next area to extract.

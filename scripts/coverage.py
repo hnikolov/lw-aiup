@@ -67,7 +67,8 @@ def parse_features(docs):
                 "where": where,
                 "area": f"F{int(area):02d}",
             }
-    return criteria, problems
+    areas = [f"F{int(m.group(1)):02d}" for m in (re.match(r"F(\d+)", p.name) for p in files) if m]
+    return criteria, problems, areas
 
 
 def test_files(test_dirs):
@@ -187,7 +188,7 @@ def main():
     ap.add_argument("--format", choices=["text", "md"], default="text")
     args = ap.parse_args()
 
-    criteria, problems = parse_features(args.docs)
+    criteria, problems, areas = parse_features(args.docs)
     refs, funcs = scan_tests(args.tests)
     results = None
     if args.run:
@@ -229,6 +230,9 @@ def main():
             print(f"  {cid:<7} {tag:<6} {status:<{width}}  {short}")
         print("\nSummary: " + (", ".join(f"{n} {s}" for s, n in sorted(counts.items())) or "no criteria"))
 
+    empty = sorted(a for a in areas if (not wanted or a in wanted) and not any(c["area"] == a for c in criteria.values()))
+    if empty:
+        print("\nAreas without criteria yet: " + ", ".join(empty))
     if warnings:
         print("\nWarnings:")
         for w in warnings:

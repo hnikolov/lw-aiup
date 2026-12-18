@@ -29,8 +29,8 @@ Input from the user, if any: $ARGUMENTS
 A feature area is a group of capabilities a **user would recognise** ("Backup & restore", "Item list & search"),
 not a technical layer ("Storage module", "UI").
 
-- Aim for **5–15 areas**, each worth roughly 5–15 acceptance criteria later. Merge areas that would get two
-  criteria; split one that would get thirty.
+- Typically **5–15 areas**, each worth roughly 5–15 acceptance criteria later; a small app may honestly have only
+  2–4. Merge areas that would get two criteria; split one that would get thirty. Never pad the list.
 - Start from the core journeys of the vision; one journey often becomes one area, sometimes two.
 - Cross-cutting concerns that users notice can be areas of their own: first run and empty states, offline use,
   install and update, settings, data safety. Pure technical concerns (code structure, build) are not areas.
@@ -53,8 +53,9 @@ the like unless the vision points there.
   each, in journey order.
 - One file per area, `docs/features/Fxx-<kebab-name>.md`, following `${CLAUDE_PLUGIN_ROOT}/templates/feature.md`,
   but only with the title, the summary and `## Scope` (one line per capability, plus "Not here: … → Fyy" for borders).
-  No acceptance criteria yet. For an existing app, add the line `_Criteria: run /reverse-engineer on this area._`;
-  for a new one, `_Criteria: run /spec Fxx._`
+  No acceptance criteria yet. Decide **per area**: if code for it already exists, add the line
+  `_Criteria: run /reverse-engineer on this area._`; if not (new app, or a new area of an existing app),
+  `_Criteria: run /spec Fxx._`
 - IDs are permanent: number new areas after the highest existing ID, never renumber, never reuse the ID of a removed
   area.
 
@@ -69,8 +70,10 @@ the like unless the vision points there.
 
 ## 6. Review gate
 
-Show the catalogue as a table. Then, if there are inferred items, ask about them with one AskUserQuestion call
-(multiSelect): which inferred areas or scope lines to keep. Remove the `(inferred)` mark from the kept ones, delete
+Show the catalogue as a table, with a column saying whether each area comes from existing code or is new. Then, if
+there are inferred items, ask which to keep with AskUserQuestion (multiSelect). One question offers at most 4
+options: with more items, ask one question per area (up to 4 questions per call) rather than bundling unrelated
+items into one option. Remove the `(inferred)` mark from the kept ones, delete
 the rest. If the developer wants to see the full list first or rename things, do that before asking.
 
 End with the short report:
