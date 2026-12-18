@@ -115,12 +115,25 @@ Trivial changes (styling, copy, wiring with no rule behind it) need no spec and 
 ## 6. Testing
 
 * **Tooling:** Python, `pytest`, `playwright` (Python). Nothing in the app itself.
-* **PWA tests:** `conftest.py` starts `python -m http.server` on the app folder and gives each test a fresh browser
-  context (fresh `localStorage` / IndexedDB). Pure JS logic is tested by calling it in the page.
+* **PWA tests:** the harness in `templates/tests/` (copied by `/impl-plan` on the first feature) serves the app
+  folder on a free local port; `pytest-playwright` gives each test a fresh browser context (empty `localStorage` /
+  IndexedDB). Pure JS logic is tested by calling it in the page.
 * **Python projects:** plain pytest. **C++:** any single-header test library; test names carry the IDs.
 * **ID in tests:** `F02.3` in a docstring/comment or `f02_3` in the test name — the script accepts both.
-* **Coverage script:** reads `docs/features/*.md` and greps the tests; prints per criterion: tag, planned or not,
-  test found or not, and with `--run` also pass/fail. Language-agnostic (pass/fail needs pytest).
+* **Coverage script** (`scripts/coverage.py`, standard library only): reads `docs/features/*.md`, finds the IDs in
+  the tests and prints one line per criterion. With `--run` it runs pytest and reports `pass`, `FAIL` (an
+  assertion failed) or `ERROR` (the test could not run, e.g. no browser installed). `--format md` prints a Markdown
+  table. Exit code 1 when something needs attention.
+
+  ```text
+  F01
+    F01.1   auto   pass                     Adding a note shows it in the list.
+    F01.2   auto   FAIL                     An empty note is not added.
+    F01.4   auto   MISSING TEST             A note longer than 200 characters is rejected.
+    F01.5   auto   planned                  Notes can be deleted.
+    F01.6   agent  agent check              The list stays readable on a 360 px wide screen.
+    F01.7   manual manual check             Notes are kept after installing the PWA.
+  ```
 
 ## 7. Where things live
 
