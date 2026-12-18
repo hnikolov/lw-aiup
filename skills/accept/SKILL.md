@@ -46,7 +46,8 @@ For every problem it reports, find the cause before you report it:
 Then check that **passing tests really test their criterion**: a test passes just as well when it asserts nothing,
 or something else. For each `[auto]` criterion in scope, read its test(s) and confirm they set up the situation the
 criterion describes and assert its observable result, including the failure case it names. Report a test that is
-empty, asserts too little, or tests something else as **WEAK TEST**, with what is missing.
+empty, asserts too little, or tests something else as **WEAK TEST**, with what is missing. Also check the tests
+against the test rules in `docs/conventions.md` (IDs, no fixed delays) and report breaches.
 
 ## 3. Agent checks
 
@@ -62,8 +63,9 @@ For each `[agent]` criterion in scope (not `(planned)`, not `(inferred)`):
 
 ## 4. Manual checks
 
-List every `[manual]` criterion in scope with its `Steps:` and `Expected:` lines, as a checklist the developer can
-work through. Do not claim any of them as checked.
+List every `[manual]` criterion in scope that is not `(planned)` with its `Steps:` and `Expected:` lines, as a
+checklist the developer can work through. Do not claim any of them as checked. Mention `(planned)` manual criteria
+separately, with what they still wait for (e.g. a feature that is not built yet).
 
 ## 5. Report
 
@@ -73,7 +75,8 @@ work through. Do not claim any of them as checked.
    TEST: `test_f01_8_edit` asserts nothing; it must change a note and check the list shows the new text."
 3. **Agent checks:** result and evidence per criterion.
 4. **Manual checklist.**
-5. **Verdict:** in one line, whether the areas in scope meet their criteria.
+5. **Verdict:** in one line, whether the areas in scope meet their criteria; name areas that have no criteria yet,
+   because nothing about them is verified.
 
 Save nothing: `/release` records verification results; `/accept` only reports.
 
@@ -84,7 +87,7 @@ bugs, rename IDs in tests, tidy the spec. Follow `docs/conventions.md`:
 
 - A new test for existing behaviour that **fails** reveals a bug or a `[BUG?]`: report it; do not change the code or
   weaken the test without asking.
-- Never change an existing test only to make it pass.
+- Never change an existing test only to make it pass. Making a weak test stricter is fine once approved.
 - A criterion that turns out to be wrong or unclear goes back to `/spec`.
 
 Rerun step 2 after changes, and report the new state.
