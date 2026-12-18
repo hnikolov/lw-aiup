@@ -23,8 +23,10 @@ Input: $ARGUMENTS. Without a version, ask for one and show the latest tag as the
 - The ref after `since`, else the latest tag (`git describe --tags --abbrev=0`).
 - No tag and no `since`: ask whether this is the **first release** (then every delivered criterion is new) or
   which ref to compare with. Never pick a baseline yourself from commit messages or dates.
-- A baseline without `docs/features/` (an app that adopted lw-aiup after its last release): treat like a first
-  release, and say so in the notes ("first release with a specification").
+- A baseline without `docs/features/` (an app that adopted lw-aiup after its last release): there is no spec to
+  compare with, so compare each delivered criterion with the **baseline's code** (`git show <ref>:<path>`) instead.
+  Behaviour the baseline already had is not new for users and is left out; only what is really new, changed or
+  fixed is listed. Say in the notes that this is the first release with a specification.
 - Uncommitted changes in the project: name them and ask whether to commit them first; the notes must describe
   what is tagged.
 
@@ -36,7 +38,7 @@ A release checks **all** areas, not only changed ones.
   for non-pytest projects). Diagnose every problem as `/accept` does. Missing tests or failures block the release
   unless the developer explicitly decides to ship with them as known issues.
 - **Agent:** perform every `[agent]` check (not `(planned)`) as described in `/accept`, with one line of evidence each.
-- **Manual:** go through every `[manual]` criterion (not `(planned)`) with the developer, one at a time with
+- **Manual:** go through every `[manual]` criterion (not `(planned)`; if there are none, say so) with the developer, one at a time with
   AskUserQuestion, showing its `Steps:` and `Expected:` and offering: passed · failed · not checked. Never mark a
   manual check as passed yourself.
 - **PWA:** if app files changed since the baseline and the app has a service worker, check that its cache version
@@ -73,14 +75,15 @@ Add a section on top of `docs/release-notes.md` (create it if missing; newest ve
 ### Known issues
 
 ### Verification
-<the coverage table from coverage.py --run --format md>
+<the coverage table from coverage.py --run --format md: one row per criterion, planned ones included>
 - Agent checks: F01.9 pass (…evidence…)
 - Manual checks: F02.9 passed (developer, 2026-12-18); F03.2 not checked
 ```
 
 - Write for users: what they can do, in the glossary terms of `domain.md`, no code or file names. Group related
   criteria into one line and cite their IDs at the end for traceability. Leave out empty sections.
-- **Known issues:** failed or unchecked items the developer chose to ship, and open `[BUG?]` items users may notice.
+- **Known issues:** failed or unchecked items the developer chose to ship, open `[BUG?]` items, and confirmed bugs
+  whose fix is still `(planned)`, whenever users may notice them.
 - The verification record is the only place where check results are stored.
 
 ## 5. Review gate
