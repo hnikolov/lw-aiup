@@ -4,8 +4,8 @@ description: >
   Writes or updates the acceptance criteria of one feature area in a lightweight AIUP (lw-aiup) project
   (docs/features/Fxx-*.md): ID'd, testable criteria with a verification tag each, plus the matching updates to
   docs/domain.md. Clarifies only what matters, reviews its own result for gaps and contradictions, and reports
-  Clarified / Assumed / Open. Use for a new area after /features, for any behaviour change or new rule, and for a bug
-  whose correct behaviour is not yet specified.
+  Clarified / Assumed / Open. Use for a new area after /features, for a larger behaviour change, for a bug whose
+  correct behaviour is unclear, or whenever the user asks for it.
 argument-hint: "<Fxx or area name> [what should change]"
 ---
 

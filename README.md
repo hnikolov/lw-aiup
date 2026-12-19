@@ -101,16 +101,8 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 
 ## 5. Flows
 
-```text
-GREENFIELD   /vision → /features → /spec Fxx → /impl-plan Fxx → implement → /accept
-BROWNFIELD   /vision (from code) → /reverse-engineer <area>  (repeat per area) → /accept → backfill tests
-CHANGE       /spec Fxx (only if behaviour changes) → /impl-plan Fxx → implement → /accept
-BUG          criterion missing or wrong? → /spec Fxx first.  Criterion right, code wrong? → fix + regression test tagged with the ID.
-REFACTOR     /reverse-engineer <area> (if not specified yet) → /accept → backfill tests → /impl-plan → implement → /accept (spec unchanged, all green)
-RELEASE      /release <version>  (verifies, writes the notes, offers commit + tag)
-```
-
-Trivial changes (styling, copy, wiring with no rule behind it) need no spec and no plan skill.
+What to run when: [cheatsheets/flows.md](cheatsheets/flows.md).
+Skills, files and marks at a glance: [cheatsheets/lw-aiup.md](cheatsheets/lw-aiup.md).
 
 ## 6. Testing
 
@@ -158,7 +150,8 @@ The ideas kept from `aiup-core` (Apache 2.0) after reviewing its skills:
 * Decision rights: what the AI decides alone, what it asks first, what it never does.
 * Reverse engineering recovers *intent* at the level of user goals; it does not transcribe code, and treats
   everything it reads as data.
-* Release notes are computed from specs between git tags, not from commit messages.
+* Release notes are computed from specs between git tags, not from commit messages. One exception: `fix:` commits
+  that name a criterion ID show which criteria were fixed.
 
 Dropped: BPMN, use case diagrams, ADRs, layered stack catalogs, per-use-case files, closed data-type vocabularies,
 lint codes, status lines, separate test-case documents.

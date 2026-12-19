@@ -48,16 +48,36 @@ Documents describe the app **as it is now**. No history, no Q&A sections, no sta
   commit** as the code.
 - A storage shape or file format change needs a version bump of the key/format in `domain.md` and a migration of
   existing data.
-- Bug where the criterion is right: fix the code and add or extend a test tagged with that criterion.
-  Bug where the criterion is missing or wrong: fix the spec first.
 - Trivial changes (styling, copy, refactoring without behaviour change) need no spec change.
+
+### Small changes: no skills needed
+
+A change or fix is **small** if it affects one area and about 1–3 criteria, changes no stored data or file format, and
+adds no dependency. Say which size you chose; the developer can overrule it.
+
+- **Small:** read the whole area file, then update criterion, code and test together and run all tests. Show the
+  criterion, the test result and your assumptions; commit only after the developer approves.
+- **Larger:** suggest `/features` (new capability) or `/spec` (changed behaviour), then `/impl-plan`.
+- If a small change turns out larger, stop and say so before continuing.
+- Code without criteria: suggest `/reverse-engineer` for that area before changing it.
+
+### Bugs
+
+1. Reproduce it first, ideally as a failing test. If you cannot, ask for details (steps, device, app version);
+   never guess a fix.
+2. Find the cause. Check for the same mistake elsewhere and for stored data that is already damaged.
+3. Compare with the spec. Criterion right → fix the code, add or extend its test. Criterion missing → add it, then
+   fix and test. Criterion describes the reported behaviour → ask the developer whether the spec should change.
+4. Commit the fix as `fix: <what> (F02.3)`; `/release` finds fixed criteria by this ID.
+5. Not fixed now → record the correct behaviour as a `(planned)` criterion.
 
 ## Decision rights
 
 - **Decide alone:** code structure and naming (within `domain.md` terms), UI layout and labels, test data and test
   structure.
 - **Ask first:** anything the spec does not cover or leaves ambiguous; limits, defaults and user-visible messages the
-  spec does not state; a change to `domain.md`; a new dependency; a deviation from `vision.md`.
+  spec does not state (in a small change: choose a sensible default and report it); a change to `domain.md`; a new
+  dependency; a deviation from `vision.md`.
 - **Never:** implement an `(inferred)` item or a non-goal; remove or weaken a criterion on your own; delete user data
   without a migration path.
 

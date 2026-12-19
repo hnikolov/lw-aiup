@@ -4,8 +4,8 @@ description: >
   Prepares a release of a lightweight AIUP (lw-aiup) project: verifies all acceptance criteria (automated, agent and
   manual checks), works out what is new, changed, fixed or removed since the last release by comparing the feature
   specs at the last git tag with now, and writes user-facing release notes plus the verification record into
-  docs/release-notes.md. Never reads commit messages for content. Use when the user wants to release, ship, tag a
-  version, or write release notes.
+  docs/release-notes.md. Uses commit messages only to find which criteria were fixed, never for content. Use when
+  the user wants to release, ship, tag a version, or write release notes.
 argument-hint: "<version, e.g. 1.2.0> [since <tag or ref>]"
 disable-model-invocation: true
 ---
@@ -14,7 +14,8 @@ disable-model-invocation: true
 
 Answer two questions for the people who use the app and for the developer: **what can users do now that they could
 not before**, and **how do we know it works**. The specs already say the first; the verification record says the
-second. Commit messages are developer talk and are not used for content.
+second. Commit messages are developer talk: they only show which criteria a `fix:` commit names, never what the
+notes say.
 
 Input: $ARGUMENTS. Without a version, ask for one and show the latest tag as the reference.
 
@@ -53,7 +54,9 @@ matched by **ID**. Only criteria without `(planned)`, `(inferred)` or `[BUG?]` n
 
 - **New:** delivered now, and missing or `(planned)` at the baseline. A whole new area is one entry.
 - **Changed:** delivered at both, with a different meaning (ignore pure rewording).
-- **Fixed:** delivered now and, at the baseline, `[BUG?]` or a corrected version of the criterion.
+- **Fixed:** delivered now and, at the baseline, `[BUG?]` or a corrected version of the criterion; or named by ID in a
+  `fix:` commit since the baseline (`git log <ref>..HEAD --grep="^fix"`). Fixed wins over New and Changed, unless the
+  criterion belongs to a feature that is itself new in this release: users never saw that bug.
 - **Removed:** present at the baseline, gone now.
 - Criteria still `(planned)` are not mentioned: they are not delivered.
 
