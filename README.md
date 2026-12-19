@@ -98,6 +98,7 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 | `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then low-risk phases. Works for features, bug fixes and refactorings. | You approve the plan. |
 | `/accept [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
 | `/release <version>` | Verifies all areas (tests, `[agent]` checks, and the `[manual]` checklist with you), compares `docs/features/` at the last git tag with now, and writes user-facing notes (New / Changed / Fixed / Removed / Known issues) plus the verification record into `docs/release-notes.md`. Runs only when you call it. | You approve the notes; it then offers to commit and tag (never pushes). |
+| `/cheatsheet [question]` | Helper, not a process step: shows the cheat sheets, or answers a question in your own words about using lw-aiup. Changes nothing. Runs only when you call it. | None. |
 
 ## 5. Flows
 
