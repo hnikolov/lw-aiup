@@ -5,7 +5,7 @@ It is inspired by Simon Martinelli's [AI Unified Process](https://unifiedprocess
 solo developer needs: a permanent record of **what the app does**, a structured AI-driven flow from vision to tested
 code with **human review at each step**, and a **deterministic answer to "what is tested?"**.
 
-> Status: v0.1.0, initial version. All seven skills were tried once on a sample app; real pilots pending. Follow-ups: [TODO.md](TODO.md).
+> Status: v0.2.0. All seven process skills were tried once on a sample app; real pilots pending.
 
 ---
 
@@ -16,7 +16,7 @@ code with **human review at each step**, and a **deterministic answer to "what i
 | Plans are discarded after implementation, so after a while nobody knows what the app does. | Plans stay throw-away, but every plan starts with a **spec delta** that is merged into permanent feature specs in the same commit as the code. |
 | It is not obvious what the tests cover and what is missing. | Every acceptance criterion has an ID and a verification tag; tests carry the ID; a script prints the coverage table. No AI judgement involved. |
 | Consistency and traceability get lost. | One ID system (`F02.3`), one place for each kind of fact, and status derived from the code wherever possible. |
-| Heavy processes (RUP, full AIUP) cost more than they return on small projects. | Six document types, seven short skills, one script. Skills state goals and quality bars, not step-by-step procedures. |
+| Heavy processes (RUP, full AIUP) cost more than they return on small projects. | Six document types, seven short skills plus a cheat sheet, one script. Skills state goals and quality bars, not step-by-step procedures. |
 
 ## 2. Principles
 
@@ -103,6 +103,9 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 
 What to run when: [cheatsheets/flows.md](cheatsheets/flows.md).
 Skills, files and marks at a glance: [cheatsheets/lw-aiup.md](cheatsheets/lw-aiup.md).
+
+In any project, `/lw-aiup:cheatsheet` shows them in the chat; add a question in your own words to get a short answer,
+e.g. `/lw-aiup:cheatsheet how do I refactor?`
 
 ## 6. Testing
 
