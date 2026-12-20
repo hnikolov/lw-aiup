@@ -5,7 +5,7 @@ It is inspired by Simon Martinelli's [AI Unified Process](https://unifiedprocess
 solo developer needs: a permanent record of **what the app does**, a structured AI-driven flow from vision to tested
 code with **human review at each step**, and a **deterministic answer to "what is tested?"**.
 
-> Status: v0.2.1. All seven process skills were tried once on a sample app; real pilots pending.
+> Status: v0.2.2. All seven process skills were tried once on a sample app; real pilots pending.
 
 ---
 
@@ -95,7 +95,7 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 | `/features` | Breaks the vision into feature areas in `features.md` with stub files. Adds what a complete app needs but the vision omits, marked `(inferred)`. | You keep, edit or delete each area; inferred marks are removed on approval. |
 | `/spec Fxx` | Writes or updates the acceptance criteria of one area, with verification tags; updates `domain.md`; reviews itself for gaps. | Up to 5 questions; everything else reported as assumptions. |
 | `/reverse-engineer <area>` | Recovers feature files and `domain.md` from existing code, one area per run. Flags suspected bugs `[BUG?]` instead of specifying them. Also the safety net before a refactoring. | You confirm the extracted behaviour and the flagged quirks. |
-| `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then low-risk phases. Works for features, bug fixes and refactorings. | You approve the plan. |
+| `/impl-plan Fxx` | Produces a structured implementation plan (in plan mode): spec delta first, then agreeing on the approach with you (options and trade-offs), then detailed, low-risk phases. Works for features, bug fixes and refactorings. | You agree on the approach, then approve the plan. |
 | `/accept [Fxx]` | Runs the coverage script and the tests, performs `[agent]` checks, prints `[manual]` checks, offers to close gaps. | You decide which gaps to close. |
 | `/release <version>` | Verifies all areas (tests, `[agent]` checks, and the `[manual]` checklist with you), compares `docs/features/` at the last git tag with now, and writes user-facing notes (New / Changed / Fixed / Removed / Known issues) plus the verification record into `docs/release-notes.md`. Runs only when you call it. | You approve the notes; it then offers to commit and tag (never pushes). |
 | `/cheatsheet [question]` | Helper, not a process step: shows the cheat sheets, or answers a question in your own words about using lw-aiup. Changes nothing. Runs only when you call it. | None. |

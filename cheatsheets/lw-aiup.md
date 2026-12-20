@@ -29,7 +29,7 @@ What to run when: [flows.md](flows.md). Why it works this way: [README](../READM
 | `/features` | Define *what* the app can do, as feature areas |
 | `/spec Fxx` | Define *how exactly* one area behaves |
 | `/reverse-engineer Fxx` | Recover the criteria from existing code |
-| `/impl-plan Fxx` | Plan the work in small, safe steps, then build it |
+| `/impl-plan Fxx` | Agree on the approach, plan small, safe steps, then build it |
 | `/accept Fxx` | See what works and what is tested |
 | `/release <version>` | Check everything, write the notes, offer to tag |
 | `/cheatsheet <question>` | Show these sheets, or ask how to do something |

@@ -2,8 +2,9 @@
 name: impl-plan
 description: >
   Produces a structured, low-risk implementation plan in a lightweight AIUP (lw-aiup) project for a feature area's
-  planned criteria, a bug fix or a refactoring: spec check first, then small phases that each leave the app working
-  and tested, with every acceptance criterion mapped to its test. Works read-only (plan mode) until the developer
+  planned criteria, a bug fix or a refactoring: spec check first, then agreeing on the approach with the developer
+  (options and trade-offs), then small phases that each leave the app working and tested, with every acceptance
+  criterion mapped to its test. Works read-only (plan mode) until the developer
   approves. Use after /spec, or whenever the user wants to plan an implementation, fix or refactoring.
 argument-hint: "<Fxx | Fxx.n ... | 'bug' description | 'refactor' area>"
 ---
@@ -38,14 +39,25 @@ open questions that touch the area.
 Inspect the code the change touches, how data flows through it today, and which tests exist for the area (search the
 tests for the area's IDs). Note conventions the code already follows and reuse them.
 
-## 3. Write the plan
+## 3. Agree on the approach
 
-Use this structure. Keep it as short as the change allows; a small fix may need only sections 1, 4 and 5.
+If there is a real choice in how to build it, present 2–3 options with their trade-offs and your recommendation.
+Discuss with the developer for as many rounds as they want, and write the detailed plan only after you agree. If the
+approach is obvious, say so in one line and continue.
+
+Judge options first by how well they fit the feature and the existing code. Among options that fit equally well,
+prefer the one with less code. If something new (a module, a data structure, a pattern) is the better fit, recommend
+it and say why it is worth its cost.
+
+## 4. Write the plan
+
+Use this structure. Make it detailed enough that implementing it needs no further design decisions; a small fix may
+still be short and need only sections 1, 4 and 5.
 
 1. **Goal:** one or two sentences, and the criterion IDs this plan delivers.
 2. **Spec delta:** criteria added, changed or removed, and `domain.md` changes. "None" for a refactoring.
-3. **Approach:** how it will work and why this way, in a few bullets. Name an alternative only when the choice is
-   not obvious. New dependencies, new storage keys or anything outside `domain.md` need the developer's approval:
+3. **Approach:** the agreed approach and why, in a few bullets; name the options you rejected in one line each.
+   New dependencies, new storage keys or anything outside `domain.md` need the developer's approval:
    list them here as questions.
 4. **Phases.** Order them so that risk is met early and every phase ends with the app working and all tests green:
    - riskiest or most uncertain part first (a spike if needed), so surprises cost little;
@@ -54,8 +66,8 @@ Use this structure. Keep it as short as the change allows; a small fix may need 
    - thin vertical slices (one capability end to end) rather than layer by layer;
    - each phase small enough for one commit and one review.
 
-   Per phase: what changes, files touched, tests written or changed (with criterion IDs), how to check it (the
-   pytest command, or what to look at in the browser), a proposed commit message.
+   Per phase: what changes, files and functions touched, data changes, tests written or changed (with criterion
+   IDs), how to check it (the pytest command, or what to look at in the browser), a proposed commit message.
 5. **Verification map:** every criterion of the goal → its test (`tests/test_fxx_*.py::test_name`), `[agent]`
    check or `[manual]` step. No criterion without a line.
 6. **Risks:** what could break for existing users and how the plan prevents it. Always consider: loss or corruption
@@ -68,11 +80,11 @@ Use this structure. Keep it as short as the change allows; a small fix may need 
 `requirements-dev.txt` from `${CLAUDE_PLUGIN_ROOT}/templates/tests/` (adapt `APP_DIR` if the app is not at the
 project root) and proves it with one trivial test. Python and C++ projects use their own test setup instead.
 
-## 4. Review gate
+## 5. Review gate
 
 Present the plan for approval (in plan mode: exit plan mode with it). Answer questions and revise until approved.
 
-## 5. After approval
+## 6. After approval
 
 Implement phase by phase. Where practical, write a criterion's test first and see it fail against the old code:
 a test that never failed may not test anything. After each phase run the tests; do not start the next phase with

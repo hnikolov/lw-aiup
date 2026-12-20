@@ -31,6 +31,15 @@ Documents describe the app **as it is now**. No history, no Q&A sections, no sta
 - Cover failure cases: invalid input, empty state, storage full or corrupted, offline, repeated or concurrent action.
 - Concrete values, not "large", "quickly", "some".
 
+## Code
+
+- **Minimal:** write only the code the criteria need. No "just in case" options, parameters, abstractions or error
+  handling for cases that cannot happen. Delete code that the change leaves unused.
+- **Readable:** plain names and short functions; clear over clever, no cryptic one-liners. Follow the existing
+  structure and style.
+- **No duplication:** logic that appears in two or more places goes into one shared function. Do not extract code
+  that is used only once.
+
 ## Tests
 
 - Tooling: Python, pytest, Playwright for Python. Add no other test dependency without asking.
