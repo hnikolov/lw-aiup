@@ -168,39 +168,52 @@ lint codes, status lines, separate test-case documents.
 * **Verification results are recorded only at release.** `/accept` reports and saves nothing; `/release` writes the
   `[auto]`/`[agent]`/`[manual]` results for that version into `docs/release-notes.md`. *Why:* per-run results go
   stale with the next commit; a release is the only moment a record is worth keeping.
-* **Packaging: plugin from this repo via a local marketplace.** *Why:* one install serves every project, updates
-  take two commands (§10), templates and the script are found via `${CLAUDE_PLUGIN_ROOT}`, and it can be published on GitHub later.
+* **Packaging: plugin with its own marketplace in this repo.** *Why:* one install serves every project, updates
+  take two commands (§10), templates and the script are found via `${CLAUDE_PLUGIN_ROOT}`, and it installs straight from GitHub.
 * **Skill names avoid built-ins.** Claude Code already has `/plan`, `/verify` and `/release-notes`, so ours are
   `/impl-plan`, `/accept` and `/release`. Every skill also works with the prefix, e.g. `/lw-aiup:accept`.
 
 ## 10. Installation
 
+Commands for PowerShell or any terminal.
+
 **Install** (once):
 
 ```powershell
-claude plugin marketplace add C:/hristo/github/lw-aiup
-claude plugin install lw-aiup@lw-aiup-local
+claude plugin marketplace add hnikolov/lw-aiup
+claude plugin install lw-aiup@lw-aiup
 ```
 
-**Update** after changing the plugin here. The installed plugin is a copy, so changes do not reach it by themselves:
+Then start a new Claude Code session. In a project, start with `/lw-aiup:vision`; for help, `/lw-aiup:cheatsheet`.
+
+**Update** to a newer version:
 
 ```powershell
-claude plugin marketplace update lw-aiup-local
-claude plugin update lw-aiup@lw-aiup-local
+claude plugin marketplace update lw-aiup
+claude plugin update lw-aiup@lw-aiup
 ```
 
-Then start a new session (or run `/reload-plugins`). The update probably looks at the version in
-`.claude-plugin/plugin.json`: if it reports nothing to update, raise the version, or uninstall and install again.
-
-**Try changes without installing:** `claude --plugin-dir C:/hristo/github/lw-aiup` loads the plugin straight from
-this folder for one session, so every new session sees the latest edits.
+Then start a new session (or run `/reload-plugins`).
 
 **Turn off or remove:**
 
 ```powershell
-claude plugin disable lw-aiup@lw-aiup-local      # keep it installed, but off (enable to turn it on again)
-claude plugin uninstall lw-aiup@lw-aiup-local
-claude plugin marketplace remove lw-aiup-local   # optional: also forget the local marketplace
+claude plugin disable lw-aiup@lw-aiup      # keep it installed, but off (enable to turn it on again)
+claude plugin uninstall lw-aiup@lw-aiup
+claude plugin marketplace remove lw-aiup   # optional: also forget the marketplace
 ```
 
-Removing the plugin changes nothing in this repo or in your projects; their `docs/` and tests stay as they are.
+Removing the plugin changes nothing in your projects; their `docs/` and tests stay as they are.
+
+### Working on the plugin itself
+
+Clone this repository, then either install from the local folder
+(`claude plugin marketplace add <path-to-clone>`, then `claude plugin install lw-aiup@lw-aiup`), or load it straight
+from the folder for one session: `claude --plugin-dir <path-to-clone>`, so every new session sees the latest edits.
+
+An installed copy only changes when you update it. The update probably looks at the version in
+`.claude-plugin/plugin.json`: raise it with every change, or uninstall and install again.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

@@ -1,8 +1,8 @@
 {
-  "name": "lw-aiup-local",
-  "description": "Local marketplace for the lightweight AIUP plugin.",
+  "name": "lw-aiup",
+  "description": "Marketplace for the lightweight AIUP plugin.",
   "owner": {
-    "name": "lw-aiup"
+    "name": "hnikolov"
   },
   "plugins": [
     {

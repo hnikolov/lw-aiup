@@ -2,5 +2,11 @@
   "name": "lw-aiup",
   "displayName": "Lightweight AIUP",
   "description": "Lightweight spec-driven process for solo development with Claude Code: vision, feature specs with ID'd acceptance criteria, structured plans, and deterministic test coverage.",
-  "version": "0.2.2"
+  "version": "0.2.2",
+  "author": {
+    "name": "hnikolov"
+  },
+  "homepage": "https://github.com/hnikolov/lw-aiup",
+  "repository": "https://github.com/hnikolov/lw-aiup",
+  "license": "MIT"
 }
