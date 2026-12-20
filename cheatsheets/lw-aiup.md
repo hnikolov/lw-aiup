@@ -4,6 +4,23 @@
 
 What to run when: [flows.md](flows.md). Why it works this way: [README](../README.md).
 
+## Terms
+
+| Term | Meaning |
+|---|---|
+| **Feature area** (`F02`) | A group of things a user can do, e.g. "Backup & restore". One file in `docs/features/`. |
+| **Feature** | Something you ask for in your own words. It becomes one or more scope lines, in an existing area or a new one. |
+| **Scope** | What an area covers, and what it leaves to other areas. |
+| **Acceptance criterion** (`F02.3`) | One behaviour that is either true or false, e.g. "Restore rejects a file of a newer version". |
+| **Spec** | The acceptance criteria of an area. With `domain.md`, they describe what the app does today. |
+| **Domain** | The app's own words, stored data and file formats (`domain.md`). |
+| **Test** | Code that checks one or more criteria and carries their IDs. |
+| **Verification tag** | How a criterion is checked: `[auto]`, `[agent]` or `[manual]`. |
+| **Plan** | The step-by-step way to build a change. Thrown away once the code is done. |
+| **Spec delta** | The criteria a plan adds or changes. It goes into the feature file with the code. |
+| **Small change** | One area, about 1–3 criteria, no change to stored data or file formats. Done without the skills. |
+| **Release** | A tagged version, with notes on what changed and how it was checked. |
+
 ## Skills
 
 | Skill | Use it to |

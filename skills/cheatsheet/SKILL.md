@@ -2,7 +2,7 @@
 name: cheatsheet
 description: >
   Shows the lightweight AIUP (lw-aiup) cheat sheets, or answers a question about how to use lw-aiup from them.
-argument-hint: "[marks | any question, e.g. how do I refactor?]"
+argument-hint: "[terms | marks | any question, e.g. how do I refactor?]"
 allowed-tools: Read, Grep, Glob
 disable-model-invocation: true
 ---
@@ -12,7 +12,7 @@ disable-model-invocation: true
 Input: $ARGUMENTS
 
 - **Nothing given:** show `${CLAUDE_PLUGIN_ROOT}/cheatsheets/flows.md` as it is.
-- **`marks`, `skills` or `files`:** show `${CLAUDE_PLUGIN_ROOT}/cheatsheets/lw-aiup.md` as it is.
+- **`terms`, `marks`, `skills` or `files`:** show `${CLAUDE_PLUGIN_ROOT}/cheatsheets/lw-aiup.md` as it is.
 - **Anything else is a free-text question:** read both sheets and answer in a few lines: what to type, in which order,
   and why. If they do not fully answer it, read only the file that does:
   - how a skill works in detail → `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`

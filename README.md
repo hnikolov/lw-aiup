@@ -103,7 +103,7 @@ has a test, or an unplanned `[auto]` criterion without one, is reported).
 ## 5. Flows
 
 What to run when: [cheatsheets/flows.md](cheatsheets/flows.md).
-Skills, files and marks at a glance: [cheatsheets/lw-aiup.md](cheatsheets/lw-aiup.md).
+Terms, skills, files and marks at a glance: [cheatsheets/lw-aiup.md](cheatsheets/lw-aiup.md).
 
 In any project, `/lw-aiup:cheatsheet` shows them in the chat; add a question in your own words to get a short answer,
 e.g. `/lw-aiup:cheatsheet how do I refactor?`
