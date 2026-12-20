@@ -5,7 +5,7 @@ It is inspired by Simon Martinelli's [AI Unified Process](https://unifiedprocess
 solo developer needs: a permanent record of **what the app does**, a structured AI-driven flow from vision to tested
 code with **human review at each step**, and a **deterministic answer to "what is tested?"**.
 
-> Status: v0.2.0. All seven process skills were tried once on a sample app; real pilots pending.
+> Status: v0.2.1. All seven process skills were tried once on a sample app; real pilots pending.
 
 ---
 
