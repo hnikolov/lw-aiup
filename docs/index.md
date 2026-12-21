@@ -23,12 +23,15 @@ Heavy processes fix this, but cost more than they return for a solo developer.
 
 ## What it looks like
 
-All examples come from a real app, [Quick Notes](https://github.com/hnikolov/lw-aiup-sample): one HTML file, notes in
-the browser. Its git history shows every step. **[Try the app](https://hnikolov.github.io/lw-aiup-sample/)**: it runs in your browser, and your notes
+The examples come from two real apps. [Quick Notes](https://github.com/hnikolov/lw-aiup-sample) is one HTML file with
+notes in the browser. Its git history shows every step. **[Try the app](https://hnikolov.github.io/lw-aiup-sample/)**: it runs in your browser, and your notes
 stay on your device.
+
+A [shopping list](https://github.com/hnikolov/lw-aiup-shopping-list) was built from an empty folder.
 
 | Example | What it shows |
 |---|---|
+| [New app](examples/new-app.md) | From an empty folder to a tested first feature area |
 | [Adopt an existing app](examples/adopt-existing-app.md) | Specs recovered from code, and a security bug found on the way |
 | [Small change](examples/small-change.md) | One request, one review, one commit |
 | [Bug fix](examples/bug-fix.md) | Reproduce first, compare with the spec, fix with a test |

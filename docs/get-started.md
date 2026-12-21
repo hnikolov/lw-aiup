@@ -26,7 +26,7 @@ Open a session in your app's folder and type:
   asks only what the code can't tell. Continue with `/lw-aiup:features`, then `/lw-aiup:reverse-engineer F01` for
   each area. See [Adopt an existing app](examples/adopt-existing-app.md).
 - **New app:** Claude interviews you one question at a time. Continue with `/lw-aiup:features`, then build area by
-  area. See [New feature](examples/new-feature.md).
+  area. See [New app](examples/new-app.md).
 
 `/vision` also sets the project up: it copies the rules Claude follows into `docs/conventions.md` and loads them in
 every session through `CLAUDE.md`.
