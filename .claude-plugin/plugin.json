@@ -2,7 +2,7 @@
   "name": "lw-aiup",
   "displayName": "Lightweight AIUP",
   "description": "Lightweight spec-driven process for solo development with Claude Code: vision, feature specs with ID'd acceptance criteria, structured plans, and deterministic test coverage.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "author": {
     "name": "hnikolov"
   },

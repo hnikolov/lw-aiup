@@ -41,9 +41,14 @@ tests for the area's IDs). Note conventions the code already follows and reuse t
 
 ## 3. Agree on the approach
 
-If there is a real choice in how to build it, present 2–3 options with their trade-offs and your recommendation.
-Discuss with the developer for as many rounds as they want, and write the detailed plan only after you agree. If the
-approach is obvious, say so in one line and continue.
+Before you write the plan or leave plan mode, agree on the approach with the developer:
+
+- **The change adds structure** (new files or modules, a new data shape or storage key, a new pattern, or the first
+  feature of a project): always present 2–3 options with their trade-offs and your recommendation, with
+  AskUserQuestion. Discuss for as many rounds as the developer wants.
+- **The change fits inside existing structure:** state the approach in one line and ask whether to go ahead.
+
+Write the detailed plan only after you agree.
 
 Judge options first by how well they fit the feature and the existing code. Among options that fit equally well,
 prefer the one with less code. If something new (a module, a data structure, a pattern) is the better fit, recommend

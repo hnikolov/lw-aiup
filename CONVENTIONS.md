@@ -77,6 +77,7 @@ adds no dependency. Say which size you chose; the developer can overrule it.
 2. Find the cause. Check for the same mistake elsewhere and for stored data that is already damaged.
 3. Compare with the spec. Criterion right → fix the code, add or extend its test. Criterion missing → add it, then
    fix and test. Criterion describes the reported behaviour → ask the developer whether the spec should change.
+   Say whether the fix is small or larger (see above); a larger fix goes through `/impl-plan`.
 4. Commit the fix as `fix: <what> (F02.3)`; `/release` finds fixed criteria by this ID.
 5. Not fixed now → record the correct behaviour as a `(planned)` criterion.
 

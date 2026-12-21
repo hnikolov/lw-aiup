@@ -7,7 +7,7 @@ code with **human review at each step**, and a **deterministic answer to "what i
 
 **New here?** See it in action on a real app: [examples and getting started](https://hnikolov.github.io/lw-aiup/).
 
-> Status: v0.2.2. All seven process skills were tried once on a sample app; real pilots pending.
+> Status: v0.2.3. All seven process skills were tried once on a sample app; real pilots pending.
 
 ---
 
