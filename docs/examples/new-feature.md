@@ -61,6 +61,8 @@ test for. The developer kept the original approach, and Claude built it in three
 
 The search itself is a few lines of code; the spec and tests came in the same commits.
 
+[Try it](https://hnikolov.github.io/lw-aiup-sample/): add a few notes, then type in the search field, in upper or lower case.
+
 ## 4. Does it work?
 
 ```text

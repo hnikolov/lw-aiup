@@ -56,6 +56,8 @@ together:
 `/lw-aiup:release 1.0.0` wrote [release notes](https://github.com/hnikolov/lw-aiup-sample/blob/master/docs/release-notes.md) for users, with the injection
 fix under "Fixed", and tagged the version. → [commit](https://github.com/hnikolov/lw-aiup-sample/commit/d0bced8)
 
+[Try the app](https://hnikolov.github.io/lw-aiup-sample/): Backup saves your notes to a file, Restore reads them back.
+
 ## What you get
 
 From an app with two tests and no specs to one where [every behaviour is written down](https://github.com/hnikolov/lw-aiup-sample/tree/master/docs/features)

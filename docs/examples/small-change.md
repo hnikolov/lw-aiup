@@ -29,4 +29,6 @@ restore.
 
 Read the criterion, the test result and the assumptions; say yes. → [commit](https://github.com/hnikolov/lw-aiup-sample/commit/19d1b68)
 
+[Try it](https://hnikolov.github.io/lw-aiup-sample/): add a few notes and watch the count.
+
 About a minute of Claude's work, one review, and the spec still describes the app exactly.

@@ -24,7 +24,8 @@ Heavy processes fix this, but cost more than they return for a solo developer.
 ## What it looks like
 
 All examples come from a real app, [Quick Notes](https://github.com/hnikolov/lw-aiup-sample): one HTML file, notes in
-the browser. Its git history shows every step.
+the browser. Its git history shows every step. **[Try the app](https://hnikolov.github.io/lw-aiup-sample/)**: it runs in your browser, and your notes
+stay on your device.
 
 | Example | What it shows |
 |---|---|
